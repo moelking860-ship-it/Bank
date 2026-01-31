@@ -1,0 +1,2573 @@
+<!doctype html>
+<html lang="fr">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arkéa Banque Privée - Connexion Espace Client</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+        :root {
+            /* Couleur principale Arkéa */
+            --arkea-red: #ED1C24;
+            --arkea-dark-red: #C00511;
+            --arkea-light-red: #FCE8E9;
+            
+            /* Couleurs neutres */
+            --white: #FFFFFF;
+            --black: #000000;
+            
+            /* Gris pour textes */
+            --dark-gray: #2C2C2C;
+            --medium-gray: #6E6E6E;
+            --light-gray: #F2F2F2;
+            
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            min-height: 100vh;
+            font-size: 14px;
+        }
+
+        /* Mini Header - Version réduite */
+        .mini-header {
+            background-color: var(--white);
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--arkea-red);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .mini-header-logo {
+            height: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .mini-header-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .mini-nav {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mini-nav a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            padding: 0.3rem 0;
+            white-space: nowrap;
+        }
+
+        .mini-nav a:hover {
+            color: var(--arkea-red);
+        }
+
+        .mini-language {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .mini-language button {
+            background: none;
+            border: none;
+            color: var(--medium-gray);
+            cursor: pointer;
+            font-weight: 500;
+            padding: 0.3rem 0.8rem;
+            border-radius: 3px;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .mini-language button:hover {
+            background-color: var(--light-gray);
+            color: var(--arkea-red);
+        }
+
+        .mini-language button.active {
+            background-color: var(--arkea-red);
+            color: var(--white);
+        }
+
+        /* Login Page - Centré et optimisé */
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 60px);
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, var(--arkea-light-red) 0%, rgba(237,28,36,0) 70%);
+            opacity: 0.3;
+        }
+
+        .bank-logo {
+            height: 4.5rem;
+            margin-bottom: 2.5rem;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            transition: all 0.5s ease;
+            z-index: 2;
+        }
+
+        .bank-logo:hover {
+            transform: rotate(5deg) scale(1.1);
+            filter: drop-shadow(0 6px 12px rgba(237, 28, 36, 0.3));
+        }
+
+        .login-card {
+            background: var(--white);
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 28rem;
+            padding: 2.5rem;
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out;
+            border: 1px solid var(--light-gray);
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s;
+        }
+
+        .login-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(1.5rem); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-title {
+            color: var(--dark-gray);
+            margin-bottom: 1.8rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .login-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--arkea-red), transparent);
+        }
+
+        #pinInput {
+            width: 100%;
+            padding: 1.1rem;
+            font-size: 1.6rem;
+            text-align: center;
+            border: 2px solid var(--light-gray);
+            border-radius: 0.75rem;
+            margin-bottom: 1.8rem;
+            outline: none;
+            transition: all 0.3s;
+            letter-spacing: 0.5rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            background: var(--light-gray);
+        }
+
+        #pinInput:focus {
+            border-color: var(--arkea-red);
+            box-shadow: 0 0 0 4px rgba(237, 28, 36, 0.15);
+            background: var(--white);
+        }
+
+        .numpad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.9rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .numpad button {
+            padding: 1.3rem;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 1rem;
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .numpad button:hover {
+            background-color: var(--arkea-red);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(237, 28, 36, 0.2);
+        }
+
+        .numpad button:active {
+            transform: translateY(0);
+            background-color: var(--arkea-dark-red);
+        }
+
+        .numpad button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.4);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        .numpad button:focus:not(:active)::after {
+            animation: ripple 0.6s ease-out;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1.1rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, var(--arkea-red) 0%, var(--arkea-dark-red) 100%);
+            color: white;
+            cursor: pointer;
+            margin-top: 0.8rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(237, 28, 36, 0.3);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(237, 28, 36, 0.4);
+            background: linear-gradient(135deg, var(--arkea-dark-red) 0%, var(--arkea-red) 100%);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn:disabled {
+            background: var(--medium-gray);
+            transform: none;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .secure-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            margin-top: 1.8rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .secure-label i {
+            color: var(--arkea-red);
+            margin-right: 0.6rem;
+            font-size: 1rem;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
+            color: var(--dark-gray);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--arkea-red);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            justify-content: space-between;
+        }
+
+        .header-logo {
+            height: 2.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .header-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .user-avatar {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--arkea-red);
+            box-shadow: 0 4px 12px rgba(237, 28, 36, 0.2);
+            transition: all 0.3s;
+        }
+
+        .user-avatar:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 18px rgba(237, 28, 36, 0.3);
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--dark-gray);
+        }
+
+        .logout-btn {
+            background: var(--white);
+            border: 2px solid var(--arkea-red);
+            color: var(--arkea-red);
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logout-btn:hover {
+            background: var(--arkea-red);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(237, 28, 36, 0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-bottom: 6rem;
+            font-size: 0.9rem;
+        }
+
+        /* Alert Block - Compte Bloqué */
+        .alert-block {
+            background-color: var(--arkea-light-red);
+            border-left: 5px solid var(--arkea-red);
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            border-radius: 0 1rem 1rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(237, 28, 36, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(237, 28, 36, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(237, 28, 36, 0); }
+        }
+
+        .alert-icon {
+            color: var(--arkea-red);
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .alert-content h3 {
+            color: var(--arkea-red);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .alert-content p {
+            margin-bottom: 0.8rem;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .alert-btn {
+            background-color: var(--arkea-red);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .alert-btn:hover {
+            background-color: var(--arkea-dark-red);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(237, 28, 36, 0.3);
+        }
+
+        /* Home Section */
+        .welcome-section {
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            color: var(--dark-gray);
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--light-gray);
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, var(--arkea-light-red) 0%, rgba(255,255,255,0) 70%);
+            opacity: 0.2;
+        }
+
+        .welcome-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.6rem;
+            font-weight: 800;
+            color: var(--dark-gray);
+        }
+
+        .welcome-subtitle {
+            font-size: 1rem;
+            color: var(--medium-gray);
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            text-align: center;
+            border: 1px solid var(--light-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--arkea-red);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--arkea-red);
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            font-weight: 500;
+        }
+
+        .charts-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .chart-card {
+            background: var(--white);
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            border: 1px solid var(--light-gray);
+        }
+
+        .chart-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .chart-title {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .chart-container {
+            height: 250px;
+            position: relative;
+        }
+
+        /* News Section */
+        .news-section {
+            background-color: var(--white);
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--light-gray);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .news-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .news-title {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .news-item {
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--light-gray);
+            transition: all 0.3s;
+        }
+
+        .news-item:hover {
+            background-color: var(--light-gray);
+            padding-left: 0.8rem;
+            border-radius: 0.5rem;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-item-title {
+            color: var(--arkea-red);
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            font-size: 1rem;
+        }
+
+        .news-item-date {
+            color: var(--medium-gray);
+            font-size: 0.8rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* Products Section */
+        .products-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .products-title {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            text-align: center;
+            border: 1px solid var(--light-gray);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--arkea-red);
+        }
+
+        .product-icon {
+            font-size: 2rem;
+            color: var(--arkea-red);
+            margin-bottom: 1rem;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 0.6rem;
+        }
+
+        .product-description {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            margin-bottom: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .product-link {
+            color: var(--arkea-red);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.3s;
+            padding: 0.6rem 1.2rem;
+            border: 2px solid var(--arkea-red);
+            border-radius: 0.75rem;
+        }
+
+        .product-link:hover {
+            background-color: var(--arkea-red);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(237, 28, 36, 0.2);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .action-btn {
+            background: var(--white);
+            border: 2px solid var(--light-gray);
+            border-radius: 1rem;
+            padding: 1.5rem 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, var(--arkea-red) 0%, var(--arkea-dark-red) 100%);
+            color: white;
+            border-color: var(--arkea-red);
+        }
+
+        .action-btn:hover .action-icon {
+            color: white;
+            transform: scale(1.2);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .action-btn:disabled:hover {
+            transform: none;
+            box-shadow: var(--shadow-sm);
+            background: var(--white);
+            color: inherit;
+        }
+
+        .action-btn:disabled:hover .action-icon {
+            color: var(--arkea-red);
+            transform: none;
+        }
+
+        .action-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            color: var(--arkea-red);
+            transition: all 0.3s;
+        }
+
+        .action-label {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .profile-card {
+            flex: 1;
+            min-width: 18rem;
+            background: var(--white);
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            transition: all 0.3s;
+            border: 1px solid var(--light-gray);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .profile-photo {
+            width: 5rem;
+            height: 5rem;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--arkea-red);
+            box-shadow: 0 6px 18px rgba(237, 28, 36, 0.15);
+            transition: all 0.3s;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 24px rgba(237, 28, 36, 0.25);
+        }
+
+        .profile-details h2 {
+            margin: 0 0 0.6rem 0;
+            color: var(--dark-gray);
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .profile-details p {
+            margin: 0.4rem 0;
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .profile-details i {
+            width: 1.3rem;
+            color: var(--arkea-red);
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* Account Cards */
+        .accounts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .account-card {
+            background: var(--white);
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            border: 1px solid var(--light-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .account-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--arkea-red);
+        }
+
+        .account-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .account-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .account-type {
+            font-weight: 700;
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+        }
+
+        .account-balance {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 1.2rem 0;
+            color: var(--dark-gray);
+        }
+
+        .account-balance span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--medium-gray);
+        }
+
+        .account-status {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.6rem 1.2rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-locked {
+            background-color: var(--arkea-light-red);
+            color: var(--arkea-red);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .status-unlocked {
+            background-color: rgba(0, 200, 83, 0.1);
+            color: #00C853;
+        }
+
+        .status-pending {
+            background-color: rgba(255, 199, 44, 0.1);
+            color: #FFC72C;
+        }
+
+        .account-iban {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            font-family: 'Roboto Mono', monospace;
+            word-break: break-all;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        /* Frais de déblocage */
+        .unlock-fee {
+            background-color: #FFF9E6;
+            border: 2px dashed #FFC72C;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .unlock-fee h4 {
+            color: #FF9800;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .unlock-fee-amount {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ED1C24;
+        }
+
+        /* Transactions */
+        .transactions-container {
+            background: var(--white);
+            border-radius: 1.2rem;
+            box-shadow: var(--shadow-sm);
+            padding: 1.8rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--light-gray);
+        }
+
+        .transactions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.8rem;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+
+        .section-title {
+            color: var(--dark-gray);
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .filter-label {
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            font-weight: 600;
+        }
+
+        .filter-select {
+            padding: 0.7rem 1rem;
+            border-radius: 0.75rem;
+            border: 2px solid var(--light-gray);
+            background-color: var(--white);
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            min-width: 150px;
+        }
+
+        .filter-select:hover {
+            border-color: var(--arkea-red);
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--arkea-red);
+            box-shadow: 0 0 0 3px rgba(237, 28, 36, 0.15);
+        }
+
+        .transactions-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .transactions-table th {
+            text-align: left;
+            padding: 1rem 1.2rem;
+            background-color: var(--light-gray);
+            color: var(--medium-gray);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 3px solid var(--light-gray);
+        }
+
+        .transactions-table td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--light-gray);
+            font-size: 0.9rem;
+            vertical-align: middle;
+            transition: all 0.3s;
+        }
+
+        .transactions-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .transactions-table tr:hover td {
+            background-color: var(--light-gray);
+        }
+
+        .transaction-date {
+            color: var(--medium-gray);
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .transaction-description {
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .transaction-amount {
+            font-weight: 700;
+            white-space: nowrap;
+            text-align: right;
+            font-size: 1rem;
+        }
+
+        .transaction-amount.positive {
+            color: #00C853;
+        }
+
+        .transaction-amount.negative {
+            color: var(--arkea-red);
+        }
+
+        .transaction-balance {
+            color: var(--dark-gray);
+            font-weight: 700;
+            white-space: nowrap;
+            text-align: right;
+        }
+
+        /* Support Section */
+        .support-container {
+            background: var(--white);
+            border-radius: 1.2rem;
+            box-shadow: var(--shadow-sm);
+            padding: 1.8rem;
+            border: 1px solid var(--light-gray);
+        }
+
+        .support-header {
+            margin-bottom: 1.8rem;
+        }
+
+        .support-title {
+            color: var(--dark-gray);
+            margin: 0 0 0.8rem 0;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .support-subtitle {
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            max-width: 800px;
+        }
+
+        .support-contact {
+            margin-bottom: 1.8rem;
+        }
+
+        .contact-title {
+            color: var(--dark-gray);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+        }
+
+        .contact-icon {
+            margin-right: 1rem;
+            color: var(--arkea-red);
+            width: 1.5rem;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .support-form {
+            margin-top: 1.8rem;
+        }
+
+        .form-title {
+            color: var(--dark-gray);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .support-form textarea {
+            width: 100%;
+            height: 10rem;
+            padding: 1.2rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 1rem;
+            margin-bottom: 1.2rem;
+            resize: vertical;
+            font-family: inherit;
+            transition: all 0.3s;
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .support-form textarea:focus {
+            outline: none;
+            border-color: var(--arkea-red);
+            box-shadow: 0 0 0 3px rgba(237, 28, 36, 0.1);
+        }
+
+        .support-submit {
+            background: linear-gradient(135deg, var(--arkea-red) 0%, var(--arkea-dark-red) 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: 0 4px 15px rgba(237, 28, 36, 0.3);
+        }
+
+        .support-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(237, 28, 36, 0.4);
+        }
+
+        /* Security Tips */
+        .security-tips {
+            background-color: var(--white);
+            border-radius: 1.2rem;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--light-gray);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .security-title {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .security-tip {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            padding: 0.8rem;
+            border-radius: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .security-tip:hover {
+            background-color: var(--light-gray);
+        }
+
+        .security-tip i {
+            color: var(--arkea-red);
+            font-size: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        .security-tip-content h4 {
+            color: var(--dark-gray);
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+        }
+
+        .security-tip-content p {
+            color: var(--medium-gray);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* Apps Section */
+        .apps-section {
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
+            border-radius: 1.2rem;
+            padding: 1.8rem;
+            margin-bottom: 2.5rem;
+            color: var(--dark-gray);
+            border: 1px solid var(--light-gray);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .apps-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+        }
+
+        .apps-description {
+            margin-bottom: 1.2rem;
+            color: var(--medium-gray);
+            max-width: 600px;
+            font-size: 0.9rem;
+        }
+
+        .apps-buttons {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .app-btn {
+            background-color: var(--white);
+            color: var(--dark-gray);
+            border: 2px solid var(--light-gray);
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+        }
+
+        .app-btn:hover {
+            background-color: var(--arkea-red);
+            color: var(--white);
+            border-color: var(--arkea-red);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(237, 28, 36, 0.2);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            background: var(--white);
+            padding: 0.8rem 0;
+            box-shadow: 0 -6px 25px rgba(0, 0, 0, 0.1);
+            z-index: 90;
+            border-top: 3px solid var(--arkea-red);
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--medium-gray);
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 0.6rem 0.8rem;
+            border-radius: 0.75rem;
+            width: 6rem;
+        }
+
+        .nav-btn i {
+            font-size: 1.3rem;
+            margin-bottom: 0.4rem;
+            transition: all 0.3s;
+        }
+
+        .nav-btn.active {
+            color: var(--arkea-red);
+            background-color: var(--arkea-light-red);
+            transform: translateY(-0.5rem);
+        }
+
+        .nav-btn.active i {
+            transform: scale(1.2);
+            color: var(--arkea-red);
+        }
+
+        .nav-btn:hover:not(.active) {
+            color: var(--arkea-red);
+            background-color: var(--light-gray);
+        }
+
+        /* Chatbot */
+        .chatbot-icon {
+            position: fixed;
+            bottom: 5rem;
+            right: 1.5rem;
+            width: 3.5rem;
+            height: 3.5rem;
+            background: linear-gradient(135deg, var(--arkea-red) 0%, var(--arkea-dark-red) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(237, 28, 36, 0.3);
+            cursor: pointer;
+            z-index: 95;
+            transition: all 0.3s;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .chatbot-icon:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 8px 30px rgba(237, 28, 36, 0.4);
+        }
+
+        /* Loader */
+        .loader {
+            display: inline-block;
+            width: 1.2rem;
+            height: 1.2rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 0.5rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            animation: slideDown 0.3s ease-out;
+            max-width: 90%;
+            width: max-content;
+            opacity: 0.95;
+            backdrop-filter: blur(10px);
+        }
+
+        .notification.success {
+            background-color: rgba(0, 200, 83, 0.95);
+        }
+
+        .notification.error {
+            background-color: rgba(237, 28, 36, 0.95);
+        }
+
+        .notification.warning {
+            background-color: rgba(255, 199, 44, 0.95);
+        }
+
+        .notification.info {
+            background-color: rgba(33, 150, 243, 0.95);
+        }
+
+        .notification i {
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translate(-50%, -2rem); }
+            to { opacity: 0.95; transform: translate(-50%, 0); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 0.95; }
+            to { opacity: 0; }
+        }
+
+        /* Transfer Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 30rem;
+            padding: 1.5rem;
+            transform: translateY(1rem);
+            transition: all 0.3s;
+            opacity: 0;
+            border: 3px solid var(--arkea-red);
+            margin: 1rem;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            color: var(--dark-gray);
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--medium-gray);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            line-height: 1;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--arkea-red);
+            transform: rotate(90deg);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mini-header {
+                padding: 0.6rem 1rem;
+            }
+            
+            .mini-nav {
+                gap: 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            .mini-nav a {
+                font-size: 0.8rem;
+            }
+            
+            .login-card {
+                padding: 1.8rem;
+                margin: 0 1rem;
+            }
+            
+            .bank-logo {
+                height: 3.5rem;
+                margin-bottom: 2rem;
+            }
+            
+            .login-title {
+                font-size: 1.3rem;
+            }
+            
+            #pinInput {
+                font-size: 1.4rem;
+                padding: 1rem;
+            }
+            
+            .numpad button {
+                padding: 1rem;
+                font-size: 1.1rem;
+            }
+            
+            .welcome-section {
+                padding: 1.5rem;
+            }
+            
+            .welcome-title {
+                font-size: 1.3rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .chart-container {
+                height: 220px;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .account-balance {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.1rem;
+            }
+            
+            .nav-btn {
+                width: 5rem;
+                padding: 0.5rem;
+                font-size: 0.75rem;
+            }
+            
+            .nav-btn i {
+                font-size: 1.1rem;
+            }
+            
+            .profile-section {
+                flex-direction: column;
+            }
+            
+            .profile-card {
+                min-width: 100%;
+            }
+            
+            .transactions-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .chatbot-icon {
+                bottom: 4.5rem;
+                right: 1rem;
+                width: 3rem;
+                height: 3rem;
+            }
+            
+            .header {
+                padding: 0.8rem 1rem;
+            }
+            
+            .header-logo {
+                height: 2.2rem;
+            }
+            
+            .user-name {
+                font-size: 0.9rem;
+            }
+            
+            .logout-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mini-header {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            
+            .mini-nav {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .mini-language {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .login-card {
+                padding: 1.5rem;
+            }
+            
+            .login-title {
+                font-size: 1.2rem;
+            }
+            
+            .numpad {
+                gap: 0.6rem;
+            }
+            
+            .numpad button {
+                padding: 0.9rem;
+                font-size: 1rem;
+            }
+            
+            .user-name {
+                display: none;
+            }
+            
+            .bottom-nav {
+                padding: 0.6rem 0;
+            }
+            
+            .nav-btn {
+                width: 4.5rem;
+                font-size: 0.7rem;
+            }
+            
+            .nav-btn i {
+                font-size: 1rem;
+                margin-bottom: 0.3rem;
+            }
+            
+            .alert-block {
+                padding: 1.2rem;
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .alert-icon {
+                margin-bottom: 0.5rem;
+            }
+            
+            .welcome-title {
+                font-size: 1.2rem;
+            }
+            
+            .welcome-subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .account-balance {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .login-card {
+                max-width: 32rem;
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .login-card {
+                max-width: 32rem;
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #121212;
+                color: #e0e0e0;
+            }
+            
+            .login-card, .stat-card, .chart-card, .product-card,
+            .account-card, .profile-card, .transactions-container,
+            .support-container, .security-tips, .apps-section,
+            .news-section, .welcome-section {
+                background-color: #1e1e1e;
+                border-color: #333;
+                color: #e0e0e0;
+            }
+            
+            .stat-value, .account-balance, .transaction-description,
+            .section-title, .support-title, .news-title, .products-title,
+            .chart-title, .welcome-title, .modal-title {
+                color: #e0e0e0;
+            }
+            
+            .stat-label, .product-description, .support-subtitle,
+            .news-item-date, .account-iban, .transaction-date,
+            .security-tip-content p, .apps-description, .welcome-subtitle {
+                color: #aaa;
+            }
+            
+            #pinInput, .form-input, .form-select, .support-form textarea,
+            .filter-select {
+                background-color: #2d2d2d;
+                border-color: #444;
+                color: #e0e0e0;
+            }
+            
+            .bottom-nav, .header {
+                background-color: #1a1a1a;
+                border-color: #333;
+            }
+            
+            .light-gray {
+                background-color: #2d2d2d !important;
+            }
+        }
+    </style>
+ </head>
+ <body>
+  <!-- Mini Header - Version réduite -->
+  <header class="mini-header">
+   <img src="https://i.postimg.cc/XNKN0X2n/logo-arkea-banque-privee.png" alt="Arkéa Banque Privée" class="mini-header-logo">
+   <nav class="mini-nav">
+    <a href="#" id="homeLink">Accueil</a> <a href="#" id="openAccountLink">Ouvrir un compte</a> <a href="#" id="servicesLink">Nos services</a> <a href="#" id="pricingLink">Tarifs</a> <a href="#" id="contactLink">Contact</a>
+   </nav>
+   <div class="mini-language">
+    <button class="active" id="frLang">FR</button>
+    <button id="enLang">EN</button>
+   </div>
+  </header>
+  <!-- Login Page - Centré et optimisé -->
+  <div class="login-container" id="loginPage">
+   <img src="https://i.postimg.cc/XNKN0X2n/logo-arkea-banque-privee.png" alt="Arkéa Banque Privée" class="bank-logo">
+   <div class="login-card">
+    <h2 class="login-title" id="loginTitle">Arkéa Banque Privée - Connexion</h2>
+    <input type="password" id="pinInput" placeholder="•••••" maxlength="5" readonly>
+    <div class="numpad">
+     <button onclick="addToPin('1')">1</button>
+     <button onclick="addToPin('2')">2</button>
+     <button onclick="addToPin('3')">3</button>
+     <button onclick="addToPin('4')">4</button>
+     <button onclick="addToPin('5')">5</button>
+     <button onclick="addToPin('6')">6</button>
+     <button onclick="addToPin('7')">7</button>
+     <button onclick="addToPin('8')">8</button>
+     <button onclick="addToPin('9')">9</button>
+     <button onclick="addToPin('0')">0</button>
+     <button onclick="clearPin()"><i class="fas fa-backspace"></i></button>
+    </div>
+    <button class="login-btn" onclick="checkPin()" id="loginBtn"><span id="loginBtnText">Connexion</span></button>
+    <div class="secure-label">
+     <i class="fas fa-lock"></i> <span id="secureLabelText">Connexion sécurisée</span>
+    </div>
+   </div>
+  </div>
+  <!-- Dashboard - Affiché directement après connexion -->
+  <div class="dashboard" id="dashboard">
+   <!-- Header -->
+   <header class="header">
+    <div class="header-content">
+     <img src="https://i.postimg.cc/XNKN0X2n/logo-arkea-banque-privee.png" alt="Arkéa Banque Privée" class="header-logo">
+     <div class="header-user">
+      <img src="https://i.postimg.cc/vBzFgxgC/1768137931430.jpg" alt="Juriel Morté" class="user-avatar"> <span class="user-name">J. Morté</span>
+      <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span id="logoutBtnText">Déconnexion</span></button>
+     </div>
+    </div>
+   </header>
+   <!-- Main Content -->
+   <main class="main-content">
+    <!-- Home Tab -->
+    <section id="homeTab" class="tab-content active">
+     <!-- Alert Block - COMPTE BLOQUÉ -->
+     <div class="alert-block">
+      <i class="fas fa-exclamation-triangle alert-icon"></i>
+      <div class="alert-content">
+       <h3>⚠️ COMPTE PROFESSIONNEL BLOQUÉ</h3>
+       <p><strong>Date de blocage :</strong> 03 Septembre 2025</p>
+       <p><strong>Raison :</strong> Tentatives de connexion non autorisées depuis l'étranger (03 Septembre 2025)</p>
+       <p><strong>Action requise :</strong> Contactez le service sécurité pour débloquer votre compte</p>
+       <p><strong>Frais de déblocage :</strong> 20.000 € (à régler avant déblocage)</p>
+       <button class="alert-btn" onclick="switchTab('supportTab')"><i class="fas fa-shield-alt"></i> Débloquer mon compte</button>
+      </div>
+     </div>
+     <div class="welcome-section">
+      <h1 class="welcome-title" id="welcomeTitle">Bonjour, Juriel Morté</h1>
+      <p class="welcome-subtitle" id="welcomeSubtitle">Espace Professionnel Arkéa Banque Privée - Compte temporairement bloqué</p>
+     </div>
+     <div class="stats-grid">
+      <div class="stat-card">
+       <div class="stat-icon">
+        <i class="fas fa-euro-sign"></i>
+       </div>
+       <div class="stat-value">1.345 000 €</div>
+       <div class="stat-label" id="totalBalanceLabel">Solde total</div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-icon">
+        <i class="fas fa-lock"></i>
+       </div>
+       <div class="stat-value">Bloqué</div>
+       <div class="stat-label" id="statusLabel">Statut du compte</div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-icon">
+        <i class="fas fa-calendar-times"></i>
+       </div>
+       <div class="stat-value">03/09/2025</div>
+       <div class="stat-label" id="blockDateLabel">Date de blocage</div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-icon">
+        <i class="fas fa-money-bill-wave"></i>
+       </div>
+       <div class="stat-value">20.000 €</div>
+       <div class="stat-label" id="unlockFeeLabel">Frais de déblocage</div>
+      </div>
+     </div>
+     <div class="charts-container">
+      <div class="chart-card">
+       <h3 class="chart-title" id="accountEvolutionTitle">Évolution du solde</h3>
+       <div class="chart-container">
+        <canvas id="accountChart"></canvas>
+       </div>
+      </div>
+      <div class="chart-card">
+       <h3 class="chart-title" id="expenseDistributionTitle">Dernières transactions</h3>
+       <div class="chart-container">
+        <canvas id="expenseChart"></canvas>
+       </div>
+      </div>
+     </div>
+     <!-- Quick Actions -->
+     <h2 class="section-title" id="quickActionsTitle">Actions disponibles</h2>
+     <div class="quick-actions">
+      <button class="action-btn" onclick="showTransferModal()"><i class="fas fa-exchange-alt action-icon"></i> <span class="action-label" id="transfersLabel">Virement</span></button>
+      <button class="action-btn" onclick="switchTab('transactionsTab')"><i class="fas fa-history action-icon"></i> <span class="action-label" id="historyLabel">Historique</span></button>
+      <button class="action-btn" onclick="switchTab('supportTab')"><i class="fas fa-unlock action-icon"></i> <span class="action-label" id="supportLabel">Débloquer</span></button>
+      <button class="action-btn" onclick="switchTab('profileTab')"><i class="fas fa-user action-icon"></i> <span class="action-label" id="profileLabel">Profil</span></button>
+     </div>
+     <!-- Account Card avec frais de déblocage -->
+     <h2 class="section-title" id="myAccountsTitle">Mon compte professionnel</h2>
+     <div class="accounts-grid">
+      <div class="account-card">
+       <div class="account-header">
+        <span class="account-type" id="currentAccountLabel">Compte Professionnel</span> <span class="account-status status-locked" id="currentAccountStatus">BLOQUÉ</span>
+       </div>
+       <div class="account-balance">
+        1.345 000 <span>€</span>
+       </div>
+       <div class="unlock-fee">
+        <h4>Frais de déblocage requis</h4>
+        <div class="unlock-fee-amount">20.000 €</div>
+        <p style="font-size: 0.8rem; color: var(--medium-gray); margin-top: 0.5rem;">À régler pour réactiver votre compte</p>
+       </div>
+       <p style="margin: 1rem 0 0.5rem 0;"><strong>Client :</strong> Juriel Morté</p>
+       <p style="margin: 0.5rem 0;"><strong>Type :</strong> Compte Professionnel</p>
+       <p style="margin: 0.5rem 0;"><strong>Blocage :</strong> 03/09/2025</p>
+       <div class="account-iban">FR76 3006 6104 9712 3456 7890 132</div>
+      </div>
+     </div>
+    </section>
+    <!-- Profile Tab -->
+    <section id="profileTab" class="tab-content">
+     <div class="profile-section">
+      <div class="profile-card">
+       <img src="https://i.postimg.cc/vBzFgxgC/1768137931430.jpg" alt="Juriel Morté" class="profile-photo">
+       <div class="profile-details">
+        <h2>Juriel Morté</h2>
+        <p><i class="fas fa-briefcase"></i> <strong>Type de compte :</strong> Professionnel</p>
+        <p><i class="fas fa-phone"></i> <strong>Téléphone :</strong> +33 •••••••••</p>
+        <p><i class="fas fa-map-marker-alt"></i> 15 Avenue Jean Médecin, 06000 Nice, France</p>
+        <p><i class="fas fa-calendar-alt"></i> <span id="clientSinceLabel">Client depuis</span> 2018</p>
+       </div>
+      </div>
+      <div class="profile-card">
+       <div class="profile-details">
+        <h3 id="accountStatusTitle">Statut de Sécurité</h3>
+        <p id="accountStatusText"><span class="account-status status-locked" id="accountStatusLabel">COMPTE BLOQUÉ</span></p>
+        <p><i class="fas fa-calendar-times"></i> <strong>Bloqué depuis :</strong> 03 Septembre 2025</p>
+        <p><i class="fas fa-exclamation-triangle"></i> <strong>Raison :</strong> Tentatives de connexion non autorisées</p>
+        <p><i class="fas fa-euro-sign"></i> <strong>Frais déblocage :</strong> 20.000 €</p>
+        <h3 id="lastLoginTitle">Dernière connexion</h3>
+        <p id="lastLoginText"><i class="fas fa-clock"></i> <span id="lastLoginDate">03 Septembre 2025 - 08:30</span></p>
+       </div>
+      </div>
+     </div>
+    </section>
+    <!-- Transactions Tab -->
+    <section id="transactionsTab" class="tab-content">
+     <div class="transactions-container">
+      <div class="transactions-header">
+       <h2 class="section-title" id="transactionHistoryTitle">Historique des transactions</h2>
+       <div class="filter-group">
+        <span class="filter-label" id="filterLabel">Période:</span> <select id="transactionFilter" onchange="filterTransactions()" class="filter-select"> <option value="all" id="filterAllOption">Toutes</option> <option value="2025">2025</option> <option value="2024">2024</option> <option value="income" id="filterIncomeOption">Entrées</option> <option value="expense" id="filterExpenseOption">Sorties</option> </select>
+       </div>
+      </div>
+      <table class="transactions-table">
+       <thead>
+        <tr>
+         <th id="dateHeader">Date</th>
+         <th id="descriptionHeader">Description</th>
+         <th id="amountHeader">Montant</th>
+         <th id="balanceHeader">Solde</th>
+        </tr>
+       </thead>
+       <tbody id="transactionsBody">
+        <!-- Transactions loaded by JavaScript -->
+       </tbody>
+      </table>
+     </div>
+    </section>
+    <!-- Support Tab -->
+    <section id="supportTab" class="tab-content">
+     <div class="support-container">
+      <div class="support-header">
+       <h2 class="support-title" id="supportTitle">Déblocage du Compte</h2>
+       <p class="support-subtitle" id="supportSubtitle">Pour débloquer votre compte professionnel, veuillez contacter notre service sécurité et régler les frais de déblocage de 20.000 €.</p>
+      </div>
+      <div class="support-contact">
+       <h3 class="contact-title" id="contactsTitle">Contact Sécurité</h3>
+       <div class="contact-item">
+        <i class="fas fa-phone-alt contact-icon"></i> <span><strong>Urgence sécurité :</strong> +33 1 40 14 55 55</span>
+       </div>
+       <div class="contact-item">
+        <i class="fas fa-envelope contact-icon"></i> <span><strong>Email :</strong> securite@arkea-bp.com</span>
+       </div>
+       <div class="contact-item">
+        <i class="fas fa-euro-sign contact-icon"></i> <span><strong>Frais de déblocage :</strong> 20.000 €</span>
+       </div>
+       <div class="contact-item">
+        <i class="fas fa-clock contact-icon"></i> <span id="openingHours"><strong>Disponible :</strong> 24h/24 - 7j/7</span>
+       </div>
+      </div>
+      <div class="support-form">
+       <h3 class="form-title" id="sendRequestTitle">Demande de déblocage</h3>
+       <textarea id="supportMessage" placeholder="Décrivez votre situation et confirmez votre accord pour le règlement des frais de déblocage de 20.000 €..."></textarea>
+       <button class="support-submit" onclick="sendSupportRequest()"><i class="fas fa-unlock"></i> <span id="sendRequestBtn">Demander le déblocage (20.000 €)</span></button>
+      </div>
+     </div>
+    </section>
+   </main>
+   <!-- Bottom Navigation -->
+   <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('homeTab')"><i class="fas fa-home"></i> <span id="homeNavLabel">Accueil</span></button>
+    <button class="nav-btn" onclick="switchTab('profileTab')"><i class="fas fa-user"></i> <span id="profileNavLabel">Profil</span></button>
+    <button class="nav-btn" onclick="switchTab('transactionsTab')"><i class="fas fa-exchange-alt"></i> <span id="transactionsNavLabel">Transactions</span></button>
+    <button class="nav-btn" onclick="switchTab('supportTab')"><i class="fas fa-unlock"></i> <span id="supportNavLabel">Débloquer</span></button>
+   </nav>
+   <!-- Chatbot Icon -->
+   <div class="chatbot-icon" onclick="openChatbot()">
+    <i class="fas fa-comment-dots"></i>
+   </div>
+  </div>
+  <!-- Transfer Modal -->
+  <div class="modal-overlay" id="transferModal">
+   <div class="modal-content">
+    <div class="modal-header">
+     <h3 class="modal-title" id="transferModalTitle">⚠️ Opération impossible</h3>
+     <button class="modal-close" onclick="hideTransferModal()">×</button>
+    </div>
+    <div class="modal-body">
+     <div style="text-align: center; padding: 1.5rem;">
+      <i class="fas fa-lock" style="font-size: 3.5rem; color: var(--arkea-red); margin-bottom: 1rem;"></i>
+      <h4 style="color: var(--arkea-red); margin-bottom: 1rem;">Votre compte est temporairement bloqué</h4>
+      <p style="color: var(--medium-gray); margin-bottom: 1rem;">Toutes les opérations sont suspendues jusqu'au déblocage de votre compte.</p>
+      <p style="color: var(--dark-gray); font-weight: 600;">Frais de déblocage : 20.000 €</p>
+     </div>
+    </div>
+    <div class="modal-footer" style="justify-content: center;">
+     <button class="modal-btn" onclick="switchTab('supportTab')" style="background: var(--arkea-red); color: white; padding: 0.8rem 2rem; border-radius: 0.75rem; border: none; font-weight: 600;"><i class="fas fa-unlock"></i> Débloquer mon compte</button>
+    </div>
+   </div>
+  </div>
+  <script>
+        // Global variables
+        let pin = "";
+        let currentLanguage = 'fr';
+        
+        // User data
+        const userData = {
+            name: "Juriel Morté",
+            accountNumber: "FR76 3006 6104 9712 3456 7890 132",
+            balance: 1345000,
+            accountType: "Professionnel",
+            status: "bloqué",
+            blockedSince: "03/09/2025",
+            unlockFee: 20000,
+            address: "15 Avenue Jean Médecin, 06000 Nice, France",
+            phone: "+33 •••••••••",
+            clientSince: 2018
+        };
+
+        // Translations
+        const translations = {
+            fr: {
+                loginTitle: "Ark&eacute;a Banque Priv&eacute;e - Connexion",
+                loginBtn: "Connexion",
+                secureLabel: "Connexion sécurisée",
+                logoutBtn: "Déconnexion",
+                welcomeTitle: "Bonjour, Juriel Morté",
+                welcomeSubtitle: "Espace Professionnel Arkéa Banque Privée - Compte temporairement bloqué",
+                totalBalanceLabel: "Solde total",
+                statusLabel: "Statut du compte",
+                blockDateLabel: "Date de blocage",
+                unlockFeeLabel: "Frais de déblocage",
+                accountEvolutionTitle: "Évolution du solde",
+                expenseDistributionTitle: "Dernières transactions",
+                quickActionsTitle: "Actions disponibles",
+                transfersLabel: "Virement",
+                historyLabel: "Historique",
+                supportLabel: "Débloquer",
+                profileLabel: "Profil",
+                myAccountsTitle: "Mon compte professionnel",
+                currentAccountLabel: "Compte Professionnel",
+                accountStatusTitle: "Statut de Sécurité",
+                accountStatusLabel: "COMPTE BLOQUÉ",
+                lastLoginTitle: "Dernière connexion",
+                clientSinceLabel: "Client depuis",
+                transactionHistoryTitle: "Historique des transactions",
+                filterLabel: "Période:",
+                filterAllOption: "Toutes",
+                filterIncomeOption: "Entrées",
+                filterExpenseOption: "Sorties",
+                dateHeader: "Date",
+                descriptionHeader: "Description",
+                amountHeader: "Montant",
+                balanceHeader: "Solde",
+                supportTitle: "Déblocage du Compte",
+                supportSubtitle: "Pour débloquer votre compte professionnel, veuillez contacter notre service sécurité et régler les frais de déblocage de 20.000 €.",
+                contactsTitle: "Contact Sécurité",
+                openingHours: "Disponible : 24h/24 - 7j/7",
+                sendRequestTitle: "Demande de déblocage",
+                sendRequestBtn: "Demander le déblocage (20.000 €)",
+                homeNavLabel: "Accueil",
+                profileNavLabel: "Profil",
+                transactionsNavLabel: "Transactions",
+                supportNavLabel: "Débloquer",
+                transferModalTitle: "⚠️ Opération impossible",
+                closeModalBtn: "Fermer",
+                confirmTransferBtn: "Débloquer mon compte",
+                transferErrorNotification: "❌ Opération impossible - Compte bloqué",
+                supportSuccessNotification: "✅ Demande envoyée. Contact sécurité dans 24h.",
+                supportEmptyNotification: "⚠️ Veuillez saisir un message",
+                loginSuccessNotification: "✅ Connexion réussie",
+                loginErrorNotification: "❌ Code PIN incorrect",
+                accountBlockedNotification: "⚠️ Votre compte est bloqué. Frais de déblocage : 20.000 €",
+                unlockFeeInfo: "Frais de déblocage requis : 20.000 €"
+            }
+        };
+
+        // Transactions data
+        const transactions = [
+            { date: '24/11/2025', description: 'Revenu professionnel', amount: 12500, type: 'income', balance: 1005790 },
+            { date: '23/11/2025', description: 'Fournisseur informatique', amount: -3200, type: 'expense', balance: 993290 },
+            { date: '22/11/2025', description: 'Impôts sociétés', amount: -18500, type: 'expense', balance: 996490 },
+            { date: '21/11/2025', description: 'Matériel bureau', amount: -4500, type: 'expense', balance: 1014990 },
+            { date: '20/11/2025', description: 'Virement client', amount: 28000, type: 'income', balance: 1019490 },
+            { date: '15/10/2025', description: 'Salaire employé', amount: -3500, type: 'expense', balance: 991490 },
+            { date: '10/10/2025', description: 'Revenu location', amount: 5200, type: 'income', balance: 994990 },
+            { date: '05/10/2025', description: 'Électricité', amount: -1250, type: 'expense', balance: 989790 },
+            { date: '01/10/2025', description: 'Revenu principal', amount: 18750, type: 'income', balance: 991040 },
+            { date: '05/09/2025', description: 'Investissement', amount: -22500, type: 'expense', balance: 972290 }
+        ];
+
+        // Initialize charts
+        function initCharts() {
+            // Account evolution chart
+            const accountCtx = document.getElementById('accountChart').getContext('2d');
+            const accountChart = new Chart(accountCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov'],
+                    datasets: [{
+                        label: 'Solde (€)',
+                        data: [920000, 940000, 960000, 980000, 990000, 985000, 1000000, 1010000, 1005000, 1012000, 1005790],
+                        borderColor: '#ED1C24',
+                        backgroundColor: 'rgba(237, 28, 36, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            // Recent transactions chart
+            const expenseCtx = document.getElementById('expenseChart').getContext('2d');
+            const expenseChart = new Chart(expenseCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Revenus', 'Fournitures', 'Impôts', 'Salaires', 'Investissements'],
+                    datasets: [{
+                        label: 'Montants (€)',
+                        data: [12500, 3200, 18500, 3500, 22500],
+                        backgroundColor: [
+                            '#00C853',
+                            '#ED1C24',
+                            '#ED1C24',
+                            '#ED1C24',
+                            '#ED1C24'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Apply translations
+        function applyTranslations() {
+            const lang = translations[currentLanguage];
+            for (const [key, value] of Object.entries(lang)) {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = value;
+                }
+            }
+            
+            // Update dynamic content
+            document.querySelector('.account-balance').innerHTML = 
+                `${userData.balance.toLocaleString('fr-FR')},00 <span>€</span>`;
+            
+            // Update unlock fee
+            const unlockFeeElements = document.querySelectorAll('.unlock-fee-amount');
+            unlockFeeElements.forEach(el => {
+                el.textContent = `${userData.unlockFee.toLocaleString('fr-FR')} €`;
+            });
+        }
+
+        // Login functions
+        function addToPin(number) {
+            if (pin.length < 5) {
+                pin += number;
+                document.getElementById("pinInput").value = pin.replace(/./g, "•");
+                playClickSound();
+            }
+        }
+
+        function clearPin() {
+            pin = "";
+            document.getElementById("pinInput").value = "";
+            playClickSound();
+        }
+
+        function checkPin() {
+            const loginBtn = document.getElementById('loginBtn');
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = translations[currentLanguage].loginBtn + ' <span class="loader"></span>';
+            playClickSound();
+            
+            // Simulate authentication with PIN 15023
+            setTimeout(() => {
+                if (pin === "15023") {
+                    // Hide login page and show dashboard directly
+                    document.getElementById("loginPage").style.display = "none";
+                    document.getElementById("dashboard").style.display = "block";
+                    
+                    showNotification(translations[currentLanguage].loginSuccessNotification, "success");
+                    showNotification(translations[currentLanguage].accountBlockedNotification, "warning");
+                    
+                    // Initialize dashboard
+                    updateLastLogin();
+                    loadTransactions();
+                    initCharts();
+                    switchTab('homeTab');
+                    
+                    // Update last login time
+                    const now = new Date();
+                    const options = { 
+                        day: 'numeric', 
+                        month: 'long', 
+                        year: 'numeric', 
+                        hour: '2-digit', 
+                        minute: '2-digit',
+                        hour12: false
+                    };
+                    const formattedDate = now.toLocaleDateString('fr-FR', options);
+                    document.getElementById('lastLoginDate').textContent = formattedDate;
+                } else {
+                    showNotification(translations[currentLanguage].loginErrorNotification, "error");
+                    clearPin();
+                }
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<span id="loginBtnText">' + translations[currentLanguage].loginBtn + '</span>';
+            }, 1000);
+        }
+
+        function logout() {
+            document.getElementById("loginPage").style.display = "flex";
+            document.getElementById("dashboard").style.display = "none";
+            clearPin();
+            playClickSound();
+            showNotification("Déconnexion réussie", "info");
+        }
+
+        // Tab navigation
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Find the button that matches the tabId
+            const buttons = document.querySelectorAll('.nav-btn');
+            for (let i = 0; i < buttons.length; i++) {
+                if (buttons[i].getAttribute('onclick').includes(tabId)) {
+                    buttons[i].classList.add('active');
+                    break;
+                }
+            }
+            playClickSound();
+        }
+
+        // Support request
+        function sendSupportRequest() {
+            const message = document.getElementById('supportMessage').value.trim();
+            const submitBtn = document.querySelector('.support-submit');
+            
+            if (!message) {
+                showNotification(translations[currentLanguage].supportEmptyNotification, "error");
+                return;
+            }
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-unlock"></i> ' + translations[currentLanguage].sendRequestBtn + ' <span class="loader"></span>';
+            playClickSound();
+            
+            // Simulate sending request
+            setTimeout(() => {
+                showNotification(translations[currentLanguage].supportSuccessNotification, "success");
+                document.getElementById('supportMessage').value = "";
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-unlock"></i> ' + translations[currentLanguage].sendRequestBtn;
+            }, 1500);
+        }
+
+        // Transfer modal functions
+        function showTransferModal() {
+            document.getElementById('transferModal').classList.add('active');
+            showNotification(translations[currentLanguage].transferErrorNotification, "error");
+            playClickSound();
+        }
+
+        function hideTransferModal() {
+            document.getElementById('transferModal').classList.remove('active');
+            playClickSound();
+        }
+
+        // Transactions
+        function loadTransactions(filter = 'all') {
+            const tbody = document.getElementById('transactionsBody');
+            tbody.innerHTML = '';
+            
+            let filteredTransactions = transactions;
+            
+            if (filter === 'income') {
+                filteredTransactions = transactions.filter(t => t.amount > 0);
+            } else if (filter === 'expense') {
+                filteredTransactions = transactions.filter(t => t.amount < 0);
+            } else if (filter === '2025') {
+                filteredTransactions = transactions.filter(t => t.date.includes('/11/2025') || t.date.includes('/10/2025') || t.date.includes('/09/2025'));
+            } else if (filter === '2024') {
+                filteredTransactions = [];
+            }
+            
+            // Sort by date (newest first)
+            filteredTransactions.sort((a, b) => {
+                const dateA = new Date(a.date.split('/').reverse().join('/'));
+                const dateB = new Date(b.date.split('/').reverse().join('/'));
+                return dateB - dateA;
+            });
+            
+            filteredTransactions.forEach(transaction => {
+                const row = document.createElement('tr');
+                
+                const amountFormatted = new Intl.NumberFormat('fr-FR', {
+                    style: 'currency',
+                    currency: 'EUR',
+                    minimumFractionDigits: 2
+                }).format(Math.abs(transaction.amount));
+                
+                const balanceFormatted = new Intl.NumberFormat('fr-FR', {
+                    style: 'currency',
+                    currency: 'EUR',
+                    minimumFractionDigits: 2
+                }).format(transaction.balance);
+                
+                row.innerHTML = `
+                    <td class="transaction-date">${transaction.date}</td>
+                    <td class="transaction-description">${transaction.description}</td>
+                    <td class="transaction-amount ${transaction.amount > 0 ? 'positive' : 'negative'}">
+                        ${transaction.amount > 0 ? '+' : '-'} ${amountFormatted}
+                    </td>
+                    <td class="transaction-balance">${balanceFormatted}</td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Add message if no transactions
+            if (filteredTransactions.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="4" style="text-align: center; padding: 2rem; color: var(--medium-gray);">
+                        <i class="fas fa-search" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i><br>
+                        Aucune transaction trouvée
+                    </td>
+                `;
+                tbody.appendChild(row);
+            }
+        }
+
+        function filterTransactions() {
+            const filter = document.getElementById('transactionFilter').value;
+            loadTransactions(filter);
+            playClickSound();
+        }
+
+        // Last login update
+        function updateLastLogin() {
+            const now = new Date();
+            const options = { 
+                day: 'numeric', 
+                month: 'long', 
+                year: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: false
+            };
+            
+            const formattedDate = now.toLocaleDateString('fr-FR', options);
+            document.getElementById('lastLoginDate').textContent = formattedDate;
+        }
+
+        // Chatbot
+        function openChatbot() {
+            showNotification("Chatbot indisponible pour comptes bloqués. Contactez le service sécurité.", "info");
+            playClickSound();
+        }
+
+        // Notification system
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            let icon = '';
+            if (type === 'success') icon = '<i class="fas fa-check-circle"></i>';
+            else if (type === 'error') icon = '<i class="fas fa-exclamation-circle"></i>';
+            else if (type === 'warning') icon = '<i class="fas fa-exclamation-triangle"></i>';
+            else if (type === 'info') icon = '<i class="fas fa-info-circle"></i>';
+            
+            notification.innerHTML = `${icon} ${message}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 4000);
+        }
+
+        // Sound effects
+        function playClickSound() {
+            try {
+                const audio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ');
+                audio.volume = 0.1;
+                audio.play();
+            } catch (e) {
+                // Silent fallback
+            }
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            applyTranslations();
+            loadTransactions();
+            
+            // Set up language switcher
+            document.getElementById('frLang').addEventListener('click', function() {
+                currentLanguage = 'fr';
+                document.getElementById('frLang').classList.add('active');
+                document.getElementById('enLang').classList.remove('active');
+                applyTranslations();
+                playClickSound();
+            });
+            
+            document.getElementById('enLang').addEventListener('click', function() {
+                currentLanguage = 'en';
+                document.getElementById('enLang').classList.add('active');
+                document.getElementById('frLang').classList.remove('active');
+                applyTranslations();
+                playClickSound();
+            });
+            
+            // Add click sound to all buttons
+            document.querySelectorAll('button').forEach(button => {
+                button.addEventListener('click', playClickSound);
+            });
+            
+            // Interactive logo
+            const logos = document.querySelectorAll('.mini-header-logo, .bank-logo, .header-logo');
+            logos.forEach(logo => {
+                logo.addEventListener('mouseenter', () => {
+                    logo.style.transform = 'scale(1.05)';
+                });
+                logo.addEventListener('mouseleave', () => {
+                    logo.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Auto-focus PIN input
+            document.getElementById('pinInput').focus();
+        };
+    </script>
+ </body>
+</html>
